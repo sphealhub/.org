@@ -1,0 +1,16 @@
+---
+import Head from "@components/Head.astro";
+
+interface Props {
+  title?: string;
+}
+
+const { title = "Lang" } = Astro.props;
+---
+
+<html lang="en">
+  <Head {title} />
+  <body>
+    <slot/>
+  </body>
+</html>

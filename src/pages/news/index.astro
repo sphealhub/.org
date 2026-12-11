@@ -1,0 +1,16 @@
+---
+import Layout from "@layouts/Layout.astro";
+import { getCollection } from "astro:content";
+
+const news = (await getCollection("news"))
+  .sort((a, b) => a.data.date.localeCompare(b.data.date))
+  .filter((d) => !d.data.draft);
+---
+
+<Layout title="News">
+  <ul>
+    {news.map((doc) => (
+      <a href={`/news/${doc.id}`}>{doc.data.title}</a>
+    ))}
+  </ul>
+</Layout>

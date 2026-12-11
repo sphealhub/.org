@@ -1,0 +1,22 @@
+---
+import Layout from "@layouts/Layout.astro";
+import type { GetStaticPaths } from "astro";
+import { getCollection, render } from "astro:content";
+
+export const getStaticPaths = (async () => {
+  const news = await getCollection("news");
+  return news.map((doc) => {
+    return {
+      params: { id: doc.id },
+      props: { doc },
+    };
+  });
+}) satisfies GetStaticPaths;
+
+const { doc } = Astro.props;
+const { Content } = await render(doc);
+---
+
+<Layout title={doc.data.title}>
+  <Content />
+</Layout>
