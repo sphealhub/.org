@@ -1,10 +1,10 @@
 ---
-import Layout from "@layouts/Layout.astro";
-import { getCollection } from "astro:content";
+import Layout from '@layouts/Layout.astro'
+import { getCollection } from 'astro:content'
 
-const news = (await getCollection("news"))
+const news = (await getCollection('news'))
   .sort((a, b) => a.data.date.localeCompare(b.data.date))
-  .filter((d) => !d.data.draft);
+  .filter((d) => !d.data.draft)
 ---
 
 <Layout title="News">
